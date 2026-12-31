@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranga Haat Mehendi (Demo)</title>
+<meta name="claude:search" content="A one-page English website for a mehendi (henna) business, showing services, stain colour stages, aftercare and a WhatsApp booking form. Deep leaf green and henna maroon design.">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1e4;--ink:#24301c;--leaf:#34461f;--on:#f3f4e6;--stain:#7a2418;--line:#c3caac;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171d11;--ink:#e8ebd9;--leaf:#26331a;--stain:#e08a6c;--line:#414d31}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171d11;--ink:#e8ebd9;--leaf:#26331a;--stain:#e08a6c;--line:#414d31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Hind Siliguri",sans-serif}
+header{background:var(--leaf);color:var(--on);padding:40px 22px 48px;text-align:center;border-radius:0 0 50% 50%/0 0 48px 48px}
+h1,h2{font-family:"Tiro Bangla",serif;font-weight:400;line-height:1.3}h1{font-size:2.5rem;margin:0 0 8px}h2{color:var(--stain);font-size:1.7rem}
+main{max-width:600px;margin:auto;padding:0 22px 40px}
+.btn{display:inline-block;background:#f3f4e6;color:#7a2418;border:0;border-radius:40px;padding:12px 28px;font:600 1rem "Hind Siliguri",sans-serif;text-decoration:none}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;text-align:center}.gal i{display:block;aspect-ratio:1;border-radius:50% 50% 12px 12px;background:repeating-radial-gradient(circle at 50% 55%,#7a2418 0 3px,#e7c9a9 3px 12px)}figure:nth-child(2) i{background:repeating-radial-gradient(circle at 0 100%,#7a2418 0 4px,#e7c9a9 4px 18px)}figure:nth-child(3) i{background:repeating-conic-gradient(#7a2418 0 8deg,#e7c9a9 8deg 20deg)}figure:nth-child(4) i{background:radial-gradient(#7a2418 3px,#e7c9a9 4px) 0 0/22px 22px}
+dl{margin:0}dt{font-weight:600;border-top:1px solid var(--line);padding-top:12px}dd{margin:0 0 12px}
+.stain{display:flex;text-align:center;font-size:.95rem}.stain div{flex:1}.stain i{display:block;height:56px;margin-bottom:6px}
+input,select{width:100%;font:inherit;padding:11px;margin:4px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form .btn{width:100%;background:#7a2418;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>Ranga Haat Mehendi</h1>
+<p><small>Demo: name, prices and area are samples</small></p>
+<p>Henna designs for weddings, Eid and celebrations</p>
+<a class="btn" href="#book">Book now</a>
+</header>
+<main>
+<h2>Design gallery</h2>
+<div class="gal"><figure><i></i>Bridal</figure><figure><i></i>Arabic</figure><figure><i></i>Mandala</figure><figure><i></i>Minimal</figure></div>
+<p><small>Photos of your own work will go here.</small></p>
+<h2>Services and prices</h2>
+<dl>
+<dt>Bridal mehendi</dt><dd>Full designs for hands and feet. From ৳3,000 (sample)</dd>
+<dt>Party and festival</dt><dd>Light to medium designs. From ৳500 (sample)</dd>
+<dt>Home service</dt><dd>We come to you. Area: Dhaka (sample)</dd>
+</dl>
+<h2>How the colour deepens</h2>
+<div class="stain">
+<div><i style="background:#d9782b;border-radius:28px 0 0 28px"></i>After removal<br>Orange</div>
+<div><i style="background:#a4431d"></i>After 1 day<br>Reddish</div>
+<div><i style="background:#62190f;border-radius:0 28px 28px 0"></i>After 2 days<br>Deep maroon</div>
+</div>
+<p>For a richer stain, leave the paste on for a few hours, scrape it off gently and avoid water on the first day. Colour varies from skin to skin.</p>
+<h2 id="book">Booking</h2>
+<form id="f">
+<label>Your name<input id="n" required></label>
+<label>Event date<input id="d" type="date" required></label>
+<label>Service<select id="s"><option>Bridal mehendi</option><option>Party and festival</option><option>Home service</option></select></label>
+<button class="btn">Send on WhatsApp</button>
+<p id="m" role="status"></p>
+</form>
+</main>
+<script>
+const NUMBER=""; // your WhatsApp number, e.g. 8801XXXXXXXXX
+f.onsubmit=e=>{e.preventDefault();
+if(!NUMBER){m.textContent="The WhatsApp number has not been added yet.";return}
+const t=`Booking: ${n.value}, date ${d.value}, ${s.value}`;
+window.open(`https://wa.me/${NUMBER}?text=${encodeURIComponent(t)}`,"_blank")};
+</script>
+</body>
+</html>
